@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs are included. A graph with no vertex of degree three falls outside the later exact local girth condition, including the empty graph.",
+      "clause": "finite-simple-undirected-graphs",
+      "conclusion": "For each graph in the stated domain, the conclusion is the existence of a packing coloring when the degree, saturation and triangle hypotheses all hold.",
+      "definitions": "The finite type supplies the vertices. SimpleGraph has symmetric and irreflexive adjacency, expressing an undirected graph without loops or parallel edges.",
+      "dependencies": "The binders use Mathlib finite types and simple graphs. Finite relabeling preserves adjacency, degree and graph distance.",
+      "hypotheses": "The decidable equality and adjacency instances provide finite representations. Every finite graph admits such a representation, including disconnected graphs.",
+      "nonvacuity": "A triangle with a single leaf attached to one triangle vertex is a finite simple graph satisfying the later degree, heavy vertex and triangle premises.",
+      "quantifiers": "The universal binders cover every finite vertex type and every simple graph on that type. Any finite simple graph can be represented on a finite type of labels.",
+      "scope_and_credit": "The graph convention comes from the opening of Section One on page two and governs the conjecture by El Zein and Mortada on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of lower degree are allowed. The triangle with an attached leaf includes both degree one and degree two vertices.",
+      "clause": "subcubic-degree-bound",
+      "conclusion": "The degree bound is one of the conditions under which a coloring is asserted. The same graph supplies the distances used by that coloring.",
+      "definitions": "Degree counts the neighbors of a vertex in the finite simple graph. The pointwise upper bound is the stated maximum degree condition.",
+      "dependencies": "Mathlib obtains the degree of each vertex from finite adjacency. The pointwise bound implements the source maximum degree convention.",
+      "hypotheses": "Subcubicity is an antecedent imposing a weak upper bound of three. The existence of a vertex attaining three is supplied by the local girth premises.",
+      "nonvacuity": "The triangle with an attached leaf has degrees three, two, two and one. It also meets the remaining source hypotheses.",
+      "quantifiers": "The degree bound holds at every vertex of each graph under consideration. The quantifier ranges over the whole vertex type.",
+      "scope_and_credit": "The subcubic definition appears on page two and applies to the original numbered conjecture on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set of heavy vertices satisfies independence. Repeated vertices in the adjacency prohibition are covered by the irreflexivity of simple graphs.",
+      "clause": "heavy-vertices-and-zero-heavy-neighbors",
+      "conclusion": "Every graph satisfying this independence premise and the other source premises must admit the required three labeled color classes.",
+      "definitions": "A heavy vertex is a degree-three vertex all of whose neighbors have degree three. Zero adjacent heavy vertices means the heavy vertices form an independent set.",
+      "dependencies": "The Lean predicate uses degree and adjacency inside the universal graph binders. The degree bound gives the underlying three-saturation used by the paper.",
+      "hypotheses": "The bound of three degree-three neighbors is automatic for a subcubic graph. The extra saturation condition forbids edges joining two heavy vertices.",
+      "nonvacuity": "The triangle with an attached leaf already meets this premise. The separately recorded seven-vertex example also shows the class admits exactly one heavy vertex.",
+      "quantifiers": "Each vertex is heavy exactly when it has degree three and each adjacent vertex has degree three. The saturation premise ranges over every pair of vertices.",
+      "scope_and_credit": "Page two defines the hierarchy and page twenty-eight specifies its zero heavy neighbor case. Conjecture Three asks a separate question about two-saturation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed maximum has no specified value on an empty indexing set. Isolated or acyclic vertices of degree below three are unconstrained by the triangle condition.",
+      "clause": "local-girth-at-degree-three",
+      "conclusion": "The coloring conclusion holds for all graphs under this exact local girth condition together with subcubicity and the heavy vertex restriction.",
+      "definitions": "Local girth is shortest cycle length, with infinite value when no cycle passes through the vertex. The displayed aggregate is the maximum at degree-three vertices.",
+      "dependencies": "The three adjacency edges in Lean force the three vertices to be distinct by irreflexivity. They therefore express a cycle of length three.",
+      "hypotheses": "Simple graph cycles have length at least three. The displayed maximum equals three exactly when the indexing set is nonempty and every indexed vertex lies in a triangle.",
+      "nonvacuity": "In a triangle with a single attached leaf the unique degree-three vertex is on the triangle, so the maximum local girth at degree three equals three.",
+      "quantifiers": "The first premise requires a degree-three vertex. The next universally ranges over degree-three vertices and provides a triangle through each one.",
+      "scope_and_credit": "The displayed definition is on page three. The use in Theorem Six on page eighteen confirms the universal triangle reading for the same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two distinct labels share the first distance threshold. Empty fibers are allowed, as usual for a coloring with an available set of labels.",
+      "clause": "existence-of-labeled-color-classes",
+      "conclusion": "The three labeled classes are represented by the three values of the finite color type. The second part of the conclusion assigns each label its distance threshold.",
+      "definitions": "The fibers of a function to three labels are disjoint and cover the vertex set. Conversely, any such ordered collection of classes defines a function.",
+      "dependencies": "The representation uses Lean functions and the finite type of size three. Taking fibers needs no extra graph hypothesis.",
+      "hypotheses": "The coloring is required when the four hypotheses on the universally quantified graph hold. Distinct vertex pairs within a single class are then constrained.",
+      "nonvacuity": "A triangle with an attached leaf can give the three triangle vertices different labels and assign the leaf a different label from its neighbor, using an independent label for the leaf.",
+      "quantifiers": "The coloring is existential separately for each qualifying graph. Once chosen, it is a single function defined on every vertex of that graph.",
+      "scope_and_credit": "The partition convention is described on page two. The exact three-color sequence in the conjecture is due to El Zein and Mortada, page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two radius-one classes retain their separate labels. A class with fewer than two vertices imposes no pair constraints.",
+      "clause": "strict-within-color-distances",
+      "conclusion": "The first and second classes are independent sets. In the third class, any distinct vertices have shortest path distance greater than two.",
+      "definitions": "The three prescribed radii are one, one and two. Lean counts labels from zero and uses label two for the third class.",
+      "dependencies": "Mathlib extended graph distance represents the shortest path length where a path exists. In a simple graph, distinct vertices have distance one exactly when adjacent.",
+      "hypotheses": "The distance comparison is conditioned on vertex inequality and color equality. Both thresholds use a strict inequality in the direction stated in the paper.",
+      "nonvacuity": "On the triangle with an attached leaf the three triangle vertices may take distinct colors, with the leaf sharing an independent color with a triangle vertex other than its neighbor.",
+      "quantifiers": "After choosing a coloring, every pair of distinct vertices is tested when their colors agree. Self-pairs and different-color pairs impose no distance requirement.",
+      "scope_and_credit": "Page two gives the general strict distance rule, and page twenty-eight sets these three thresholds. Theorem Six includes an additional fourth class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex in an isolated component has infinite distance to each vertex of another component. The inequality is tested only for distinct vertices of the same color.",
+      "clause": "disconnected-graph-distance",
+      "conclusion": "Finite within-color thresholds allow the same labels to be reused on separate components. All comparisons within a component still apply.",
+      "definitions": "Extended graph distance takes the length of a shortest path for reachable pairs and the infinite value for unreachable pairs.",
+      "dependencies": "Mathlib extended distance uses the extended natural numbers. Infinity is greater than each of the two finite thresholds used here.",
+      "hypotheses": "The original global graph convention imposes no connectedness premise. Same-color comparisons across components are automatically satisfied.",
+      "nonvacuity": "Adding an isolated vertex to the triangle with an attached leaf gives a disconnected graph still satisfying all the graph hypotheses.",
+      "quantifiers": "The pair quantifier ranges over all vertices, including pairs in distinct components. The domain of the conjecture permits disconnected graphs.",
+      "scope_and_credit": "This is the distance convention for the finite graphs quantified in the original conjecture. The page two partition definition remains the same for disconnected graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad8ce1c3f0ff0568ae6eccad7c38fbbfe99c3104c644001e967e76d75a2ad49f",
+  "repository": "lean4human/L4H-20261211-105858-3813-ElZeinMortadaConjectureSixIndependentHeavyVertexPacking",
+  "reviewer_operation": "site-review-W3Tpdvki5pKGtQjejic3-lVQQH8CmIMB8HogyzTBvmg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page twenty-eight supplies the complete numbered conjecture, page two supplies the graph and packing conventions and page three supplies the maximum of the local girths. Page eighteen corroborates the interpretation at each degree-three vertex. The frozen statement retains the domain, all restrictions and the positive existential conclusion. Independent heavy vertices and the local girth condition jointly distinguish this target from the Conjecture Three refutation. The earlier fourth-color bound is credited as background.",
+  "source_digest": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902",
+  "target_id": "proposition"
+}

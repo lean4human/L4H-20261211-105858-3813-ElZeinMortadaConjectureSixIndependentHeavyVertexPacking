@@ -24,6 +24,30 @@
           "value": "该猜想询问，对具有指定局部围长和重顶点限制的次三次图，已知的四色填充染色界能否改进为两个独立颜色类和一个类内不同顶点间距离大于二的颜色类。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs and empty color classes are allowed. The exact maximum of three is applied to a nonempty set of degree-three vertices. Infinity in the distance convention handles different components.",
+        "correspondence": {
+          "conclusion": "There is one coloring into three separate labels with a strict distance threshold of one for each of the first two labels and two for the third label.",
+          "correspondence": "The Mathlib graph binders encode the graph domain and the degree and adjacency premises encode the source restrictions. The coloring function produces the three partition fibers.",
+          "definitions": "Page two defines subcubic graphs, heavy vertices, saturation and packing colorings. Page three defines each vertex local girth and its maximum over the degree-three vertices.",
+          "hypotheses": "The finite simple undirected graph is subcubic, its heavy vertices are independent, a degree-three vertex exists, and each degree-three vertex belongs to a triangle.",
+          "reviewer": "site-review-W3Tpdvki5pKGtQjejic3-lVQQH8CmIMB8HogyzTBvmg",
+          "scope": "This is the independently stated Conjecture Six of El Zein and Mortada. Conjecture Three on page twenty-seven concerns two-saturation without a local girth premise. Theorem Six on page fifteen establishes the version with a fourth color class.",
+          "source_statement": "Conjecture Six on page twenty-eight quantifies over the zero heavy neighbor subclass with local girth of degree-three vertices equal to three and asks for a packing coloring with thresholds one, one and two."
+        },
+        "dependencies": "The target imports Mathlib for finite simple graphs, vertex degree, finite color labels and extended graph distance. The exact girth restriction is expressed by triangle adjacency.",
+        "domains": "All vertices belong to the finite type of the given simple graph. The labels form a three-element type, and graph distances take values in the extended natural numbers.",
+        "evidence": {
+          "audit_sha256": "1dd06a9352cf30b9858916120f365c1648d5d0e3c940f2b67bebf6106f9a33f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad8ce1c3f0ff0568ae6eccad7c38fbbfe99c3104c644001e967e76d75a2ad49f"
+        },
+        "nonvacuity": "Attaching a leaf to one vertex of a triangle gives a subcubic graph with one degree-three vertex on a triangle and no heavy vertex.",
+        "preparer": "site-publication-9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
+        "reviewer": "site-review-W3Tpdvki5pKGtQjejic3-lVQQH8CmIMB8HogyzTBvmg",
+        "source_sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902",
+        "target_digest": "d63a4c9b16abc55ef6f1447ecc624cb15b9def25acdacd5c8f6445283243d43e"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
         "sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d63a4c9b16abc55ef6f1447ecc624cb15b9def25acdacd5c8f6445283243d43e"
     }
   }
