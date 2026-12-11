@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105858-3813-ElZeinMortadaConjectureSixIndependentHeavyVertexPacking",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite, simple, undirected $(3,0)$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(1,1,2)$-packing coloring.\n\nIn other words, there exist three pairwise disjoint color classes $V_1,V_2,V_3$ with $V(G)=V_1\\cup V_2\\cup V_3$ such that for any two distinct vertices $u,v$ in the same class $V_i$,\n$$\\operatorname{dist}_G(u,v)>s_i,\\qquad (s_1,s_2,s_3)=(1,1,2).$$\nThus the first two classes are independent sets, and distinct vertices in the third class are at distance greater than two.",
+          "title": "El Zein and Mortada's Conjecture Six on packing coloring with independent heavy vertices",
+          "value": "The conjecture asks whether the four-color packing bound for these locally constrained subcubic graphs can be sharpened to two independent color classes and one color class whose distinct vertices have distance greater than two."
+        },
+        "zh": {
+          "statement": "对任意有限简单无向 $(3,0)$-饱和次三次图 $G$，如果 $g_3(G)=3$，则 $G$ 存在 $(1,1,2)$-填充染色。\n\n即存在三个两两不交的颜色类 $V_1,V_2,V_3$，满足 $V(G)=V_1\\cup V_2\\cup V_3$，并且对同属颜色类 $V_i$ 的任意两个不同顶点 $u,v$，都有\n$$\\operatorname{dist}_G(u,v)>s_i,\\qquad (s_1,s_2,s_3)=(1,1,2).$$\n因此前两个颜色类分别为独立集，第三个颜色类中任意两个不同顶点之间的距离大于二。",
+          "title": "El Zein 与 Mortada 关于重顶点两两不相邻的次三次图填充染色的猜想六",
+          "value": "该猜想询问，对具有指定局部围长和重顶点限制的次三次图，已知的四色填充染色界能否改进为两个独立颜色类和一个类内不同顶点间距离大于二的颜色类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, Conjecture Six, page twenty-eight of arXiv version one. Definitions in Section One, pages two and three.",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada posed this conjecture in their 2026 article. Their Theorem Six establishes a packing coloring with an additional color class for these graphs. The conjecture is presented as open in the cited version.",
+        "revision": "9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
+        "sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902"
+      },
+      "state": "preparing",
+      "target_digest": "d63a4c9b16abc55ef6f1447ecc624cb15b9def25acdacd5c8f6445283243d43e"
+    }
+  }
 }
