@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite, simple, undirected $(3,0)$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(1,1,2)$-packing coloring.",
+      "id": "finite-simple-undirected-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is subcubic, meaning that $d_G(v)\\le 3$ for every vertex $v$.",
+      "id": "subcubic-degree-bound",
+      "lean_fragment": "    (∀ v, G.degree v ≤ 3) →\n    (∀ u v, heavy u → heavy v → ¬ G.Adj u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex $v$ is heavy if $d_G(v)=3$ and every neighbor of $v$ has degree three. The graph is $(3,0)$-saturated when no two heavy vertices are adjacent.",
+      "id": "heavy-vertices-and-zero-heavy-neighbors",
+      "lean_fragment": "let heavy : V → Prop := fun v =>\n      G.degree v = 3 ∧ ∀ u, G.Adj v u → G.degree u = 3\n    (∀ v, G.degree v ≤ 3) →\n    (∀ u v, heavy u → heavy v → ¬ G.Adj u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth $g(v)$ is the length of a shortest cycle containing $v$, and is $\\infty$ if $v$ belongs to no cycle. The source defines\n$$g_3(G)=\\max\\{g(v):d_G(v)=3\\}.$$\nConsequently $g_3(G)=3$ means that there is at least one degree-three vertex and every degree-three vertex belongs to a triangle.",
+      "id": "local-girth-at-degree-three",
+      "lean_fragment": "(∃ v, G.degree v = 3) →\n    (∀ v, G.degree v = 3 → ∃ x y, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, there exist three pairwise disjoint color classes $V_1,V_2,V_3$ with $V(G)=V_1\\cup V_2\\cup V_3$",
+      "id": "existence-of-labeled-color-classes",
+      "lean_fragment": "∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for any two distinct vertices $u,v$ in the same class $V_i$,\n$$\\operatorname{dist}_G(u,v)>s_i,\\qquad (s_1,s_2,s_3)=(1,1,2).$$\nThus the first two classes are independent sets, and distinct vertices in the third class are at distance greater than two.",
+      "id": "strict-within-color-distances",
+      "lean_fragment": "∀ u v, u ≠ v → c u = c v →\n      if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph may be disconnected. The distance between vertices in different components is infinite.",
+      "id": "disconnected-graph-distance",
+      "lean_fragment": "if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the universal graph assumptions and asks for two independent color classes and a third class whose distinct vertices are at distance greater than two.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed Conjecture Six on page twenty-eight of version one. Their Theorem Six supplies the earlier bound with an additional color class whose distinct vertices are at distance greater than four.",
+      "motivation": "The authors ask whether their four-color packing bound can be improved for subcubic graphs whose degree-three vertices lie on triangles and whose heavy vertices are pairwise nonadjacent.",
+      "statement": "Every finite, simple, undirected $(3,0)$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(1,1,2)$-packing coloring.\n\nIn other words, there exist three pairwise disjoint color classes $V_1,V_2,V_3$ with $V(G)=V_1\\cup V_2\\cup V_3$ such that for any two distinct vertices $u,v$ in the same class $V_i$,\n$$\\operatorname{dist}_G(u,v)>s_i,\\qquad (s_1,s_2,s_3)=(1,1,2).$$\nThus the first two classes are independent sets, and distinct vertices in the third class are at distance greater than two.",
+      "title": "El Zein and Mortada's Conjecture Six on packing coloring with independent heavy vertices"
+    },
+    "zh": {
+      "contribution": "冻结目标保留对该图类的全称量化，要求两个独立颜色类和一个类内不同顶点间距离大于二的颜色类。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在论文第一版第二十八页提出猜想六。他们的定理六给出了含额外第四颜色类的界，该额外类中不同顶点的距离须大于四。",
+      "motivation": "对于三度顶点均位于三角形上且重顶点两两不相邻的次三次图，原作者询问能否改进已知的四色填充染色界。",
+      "statement": "对任意有限简单无向 $(3,0)$-饱和次三次图 $G$，如果 $g_3(G)=3$，则 $G$ 存在 $(1,1,2)$-填充染色。\n\n即存在三个两两不交的颜色类 $V_1,V_2,V_3$，满足 $V(G)=V_1\\cup V_2\\cup V_3$，并且对同属颜色类 $V_i$ 的任意两个不同顶点 $u,v$，都有\n$$\\operatorname{dist}_G(u,v)>s_i,\\qquad (s_1,s_2,s_3)=(1,1,2).$$\n因此前两个颜色类分别为独立集，第三个颜色类中任意两个不同顶点之间的距离大于二。",
+      "title": "El Zein 与 Mortada 关于重顶点两两不相邻的次三次图填充染色的猜想六"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105858-3813-ElZeinMortadaConjectureSixIndependentHeavyVertexPacking",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs and empty color classes are allowed. The exact maximum of three is applied to a nonempty set of degree-three vertices. Infinity in the distance convention handles different components.",
+    "correspondence": {
+      "conclusion": "There is one coloring into three separate labels with a strict distance threshold of one for each of the first two labels and two for the third label.",
+      "correspondence": "The Mathlib graph binders encode the graph domain and the degree and adjacency premises encode the source restrictions. The coloring function produces the three partition fibers.",
+      "definitions": "Page two defines subcubic graphs, heavy vertices, saturation and packing colorings. Page three defines each vertex local girth and its maximum over the degree-three vertices.",
+      "hypotheses": "The finite simple undirected graph is subcubic, its heavy vertices are independent, a degree-three vertex exists, and each degree-three vertex belongs to a triangle.",
+      "reviewer": "site-review-W3Tpdvki5pKGtQjejic3-lVQQH8CmIMB8HogyzTBvmg",
+      "scope": "This is the independently stated Conjecture Six of El Zein and Mortada. Conjecture Three on page twenty-seven concerns two-saturation without a local girth premise. Theorem Six on page fifteen establishes the version with a fourth color class.",
+      "source_statement": "Conjecture Six on page twenty-eight quantifies over the zero heavy neighbor subclass with local girth of degree-three vertices equal to three and asks for a packing coloring with thresholds one, one and two."
+    },
+    "dependencies": "The target imports Mathlib for finite simple graphs, vertex degree, finite color labels and extended graph distance. The exact girth restriction is expressed by triangle adjacency.",
+    "domains": "All vertices belong to the finite type of the given simple graph. The labels form a three-element type, and graph distances take values in the extended natural numbers.",
+    "nonvacuity": "Attaching a leaf to one vertex of a triangle gives a subcubic graph with one degree-three vertex on a triangle and no heavy vertex.",
+    "preparer": "site-publication-9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
+    "reviewer": "site-review-W3Tpdvki5pKGtQjejic3-lVQQH8CmIMB8HogyzTBvmg",
+    "source_sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902",
+    "target_digest": "d63a4c9b16abc55ef6f1447ecc624cb15b9def25acdacd5c8f6445283243d43e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, Conjecture Six, page twenty-eight of arXiv version one. Definitions in Section One, pages two and three.",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada posed this conjecture in their 2026 article. Their Theorem Six establishes a packing coloring with an additional color class for these graphs. The conjecture is presented as open in the cited version.",
+    "revision": "9b285a27f0e0476bd0824ec744aa8485f69cfc6b",
+    "sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902"
+  },
+  "source_digest": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902",
+  "sources": {
+    "README.md": {
+      "sha256": "9f4d0ac8429116ca7fa3222b4b2a70984a536d5f1a0aac48e7c7ae43446d9902"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    let heavy : V → Prop := fun v =>\n      G.degree v = 3 ∧ ∀ u, G.Adj v u → G.degree u = 3\n    (∀ v, G.degree v ≤ 3) →\n    (∀ u v, heavy u → heavy v → ¬ G.Adj u v) →\n    (∃ v, G.degree v = 3) →\n    (∀ v, G.degree v = 3 → ∃ x y, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v) →\n    ∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →\n      if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "d63a4c9b16abc55ef6f1447ecc624cb15b9def25acdacd5c8f6445283243d43e"
+  },
+  "target_id": "proposition"
+}
